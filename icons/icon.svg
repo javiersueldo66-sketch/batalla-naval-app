@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0e1826"/>
+      <stop offset="100%" stop-color="#070d16"/>
+    </linearGradient>
+    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff8c47"/>
+      <stop offset="100%" stop-color="#ff6a1a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <!-- olas -->
+  <path d="M60 340 Q 130 320 200 340 T 340 340 T 452 340" stroke="#1fb6ff" stroke-width="10" fill="none" opacity="0.55"/>
+  <path d="M60 375 Q 130 355 200 375 T 340 375 T 452 375" stroke="#1fb6ff" stroke-width="10" fill="none" opacity="0.35"/>
+  <!-- casco del barco -->
+  <path d="M120 300 L392 300 L360 360 L152 360 Z" fill="url(#hull)"/>
+  <rect x="170" y="230" width="20" height="80" fill="url(#hull)"/>
+  <rect x="240" y="190" width="20" height="120" fill="url(#hull)"/>
+  <rect x="320" y="245" width="20" height="65" fill="url(#hull)"/>
+  <rect x="150" y="220" width="60" height="14" rx="3" fill="url(#hull)"/>
+  <rect x="220" y="180" width="70" height="14" rx="3" fill="url(#hull)"/>
+  <!-- mira de radar -->
+  <circle cx="256" cy="150" r="34" fill="none" stroke="#1fb6ff" stroke-width="8"/>
+  <line x1="256" y1="106" x2="256" y2="130" stroke="#1fb6ff" stroke-width="8"/>
+  <line x1="256" y1="170" x2="256" y2="194" stroke="#1fb6ff" stroke-width="8"/>
+  <line x1="212" y1="150" x2="236" y2="150" stroke="#1fb6ff" stroke-width="8"/>
+  <line x1="276" y1="150" x2="300" y2="150" stroke="#1fb6ff" stroke-width="8"/>
+  <circle cx="256" cy="150" r="7" fill="#1fb6ff"/>
+</svg>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Batalla Naval</title>
+<meta name="description" content="Batalla Naval — vs IA y multijugador online. Grilla 12x12, flota completa." />
+
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0a1420" />
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Batalla Naval" />
+
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <header class="app-header">
+    <span class="app-header__badge">⚓</span>
+    <h1 class="app-header__title">BATALLA NAVAL</h1>
+  </header>
+
+  <!-- ===================== MENÚ ===================== -->
+  <section id="screen-menu" class="screen screen--active">
+    <div class="panel menu-panel">
+      <p class="menu-panel__subtitle">Elegí un modo de juego</p>
+      <button id="btn-vs-ai" class="btn btn--primary btn--lg">🤖 Jugar vs IA</button>
+      <button id="btn-online" class="btn btn--outline btn--lg" disabled>
+        🌐 Multijugador Online
+        <span class="btn__tag">Próximamente</span>
+      </button>
+      <div class="fleet-summary">
+        <p class="fleet-summary__title">Tu flota (12×12)</p>
+        <ul class="fleet-summary__list">
+          <li><span class="ship-chip ship-chip--6"></span> 1 × Portaaviones (6)</li>
+          <li><span class="ship-chip ship-chip--5"></span> 2 × Acorazado (5)</li>
+          <li><span class="ship-chip ship-chip--4"></span> 3 × Crucero (4)</li>
+          <li><span class="ship-chip ship-chip--2"></span> 4 × Destructor (2)</li>
+          <li><span class="ship-chip ship-chip--1"></span> 5 × Submarino (1)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COLOCACIÓN ===================== -->
+  <section id="screen-placement" class="screen">
+    <div class="panel">
+      <div class="placement-status">
+        <p id="placement-current" class="placement-status__current">Colocando: —</p>
+        <p class="placement-status__hint">Click para colocar · tecla R o el botón para rotar</p>
+      </div>
+
+      <div class="placement-layout">
+        <div id="placement-board-container" class="board-container"></div>
+
+        <aside class="placement-side">
+          <div class="placement-controls">
+            <button id="btn-rotate" class="btn btn--outline">↻ Rotar (H/V)</button>
+            <button id="btn-random-placement" class="btn btn--outline">🎲 Azar</button>
+            <button id="btn-reset-placement" class="btn btn--outline">🗑 Reiniciar</button>
+          </div>
+          <ul id="fleet-list" class="fleet-list"></ul>
+          <button id="btn-start-battle" class="btn btn--primary btn--lg" disabled>Comenzar batalla ⚔</button>
+          <button id="btn-back-to-menu-placement" class="btn btn--ghost">← Menú</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BATALLA ===================== -->
+  <section id="screen-battle" class="screen">
+    <div class="panel">
+      <div class="battle-top">
+        <p id="turn-indicator" class="turn-indicator">Tu turno</p>
+        <button id="btn-back-to-menu-battle" class="btn btn--ghost btn--sm">← Menú</button>
+      </div>
+
+      <div class="battle-layout">
+        <div class="battle-board-block">
+          <h2 class="battle-board-block__title">Flota enemiga <span class="hint">(atacá acá)</span></h2>
+          <div id="enemy-board-container" class="board-container"></div>
+        </div>
+        <div class="battle-board-block">
+          <h2 class="battle-board-block__title">Tu flota</h2>
+          <div id="player-board-container" class="board-container"></div>
+        </div>
+      </div>
+
+      <div class="battle-log-panel">
+        <h3>Registro</h3>
+        <ul id="battle-log" class="battle-log"></ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===================== MODAL FIN DE PARTIDA ===================== -->
+<div id="modal-gameover" class="modal-overlay">
+  <div class="modal">
+    <h2 id="gameover-title" class="modal__title">—</h2>
+    <p id="gameover-subtitle" class="modal__subtitle"></p>
+    <div class="modal__actions">
+      <button id="btn-play-again" class="btn btn--primary btn--lg">Jugar de nuevo</button>
+      <button id="btn-modal-menu" class="btn btn--ghost">Menú principal</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
