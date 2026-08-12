@@ -1,0 +1,15 @@
+[build]
+  publish = "."
+  command = ""
+
+# El service worker no debe quedar cacheado por el CDN de Netlify:
+# si no, los usuarios no reciben las actualizaciones del app shell.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.json"
+  [headers.values]
+    Cache-Control = "no-cache"
